@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Cash Flow Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Personal Cash Flow Tracker</h1>
+    <p>Manage your income and expenses easily!</p>
+
+    <!-- Dashboard -->
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Total Income</h3>
+            <h2 id="totalIncome">₹0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <h2 id="totalExpense">₹0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Available Balance</h3>
+            <h2 id="balance">₹0</h2>
+        </div>
+
+    </div>
+
+
+<!-- Monthly Summary -->
+<div class="container">
+    <h2>Monthly Summary</h2>
+
+    <h3 id="monthlyIncome">Monthly Income: ₹0</h3>
+    <h3 id="monthlyExpense">Monthly Expenses: ₹0</h3>
+
+    <h2>Expense Breakdown</h2>
+    <canvas id="expenseChart"></canvas>
+</div>
+
+
+    <!-- Add Transaction -->
+
+    <div class="container">
+
+        <h2>Add Transaction</h2>
+
+        <form id="transactionForm">
+
+            <label>Transaction Type</label>
+            <select id="type" required>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <label>Description</label>
+            <input type="text" id="description"
+            placeholder="Enter description" required>
+
+            <label>Amount (₹)</label>
+            <input type="number" id="amount"
+            placeholder="Enter amount" min="0.01"
+            step="0.01" required>
+
+            <label>Category</label>
+            <select id="category" required>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Education">Education</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Bills">Bills</option>
+                <option value="Salary">Salary</option>
+                <option value="Other">Other</option>
+                <option value="Custom">Custom Category</option>
+            </select>
+
+            <input type="text" id="customCategory"
+            placeholder="Enter your custom category"
+            style="display:none;">
+
+            <label>Date</label>
+            <input type="date" id="date" required>
+
+            <button type="submit">Add Transaction</button>
+
+        </form>
+
+    </div>
+
+    <!-- Transaction History -->
+
+    <div class="container">
+
+        <h2>Transaction History</h2>
+
+        <div id="transactionList">
+            <p>No transactions added yet.</p>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

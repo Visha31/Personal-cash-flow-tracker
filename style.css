@@ -264,3 +264,4 @@ button:hover {
     color: white;
     cursor: pointer;
 }
+body.dark-mode #tracker h1 { color: #e2e8f0; }
